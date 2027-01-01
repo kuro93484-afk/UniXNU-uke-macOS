@@ -808,7 +808,7 @@ if (KITS / 'AdspProbe.cpp').is_file() and (remoteproc / 'Sm7675RemoteProc.cpp').
             hex_rows = [', '.join(f'0x{b:02x}' for b in sp_bytes[i:i + 16]) for i in range(0, len(sp_bytes), 16)]
             sp_c.write_text(
                 '#include <stdint.h>\n'
-                '__attribute__((section("__DATA_CONST,__const")))\n'
+                '__attribute__((section("__UNIXNU_RO,__firmware")))\n'
                 f'const uint8_t uke_sensor_pack_firmware[{len(sp_bytes)}] = {{\n  ' + ',\n  '.join(hex_rows) + '\n};\n'
                 '__attribute__((section("__DATA_CONST,__const")))\n'
                 f'const uint32_t uke_sensor_pack_firmware_size = {len(sp_bytes)}u;\n'
