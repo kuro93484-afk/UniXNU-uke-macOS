@@ -78,10 +78,12 @@ jobs:
       - name: Install build dependencies (LLVM, ninja, bison, flex, glslang, meson/mako/pyyaml, Rust rust-src)
         run: |
           set -x
-          for attempt in 1 2 3; do
-            if brew install llvm ninja bison flex glslang; then break; fi
-            brew update --quiet || true
-            sleep $((attempt * 10))
+          for pkg in llvm ninja bison flex glslang; do
+            if brew list --versions "$pkg" >/dev/null 2>&1; then
+              echo "$pkg is already installed, skipping."
+            else
+              brew install "$pkg" || exit 1
+            fi
           done
           echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
           echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
