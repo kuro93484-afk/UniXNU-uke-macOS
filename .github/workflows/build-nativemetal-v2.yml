@@ -27,7 +27,7 @@ env:
 jobs:
   nativemetal-v2:
     runs-on: macos-15-intel
-    timeout-minutes: 60
+    timeout-minutes: 240
     steps:
       - name: Check out device repository
         uses: actions/checkout@v4
